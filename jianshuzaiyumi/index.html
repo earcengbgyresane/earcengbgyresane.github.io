@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建树在玉米地向小娥播种_玉米地种植播种指南_建树农业小娥田间课堂</title>
+<meta name="description" content="建树在玉米地向小娥播种，记录玉米良种选育、田间播种、墒情管理与成长追踪，呈现建树农业与小娥农业的田间课堂与实践指南。">
+<meta name="keywords" content="建树在玉米地向小娥播种,玉米种植指南,建树农业,小娥农业,玉米播种">
+<link rel="canonical" href="https://www.jianshu-agri.example/">
+<meta property="og:title" content="建树在玉米地向小娥播种_玉米地种植播种指南_建树农业小娥田间课堂">
+<meta property="og:description" content="建树在玉米地向小娥播种，记录玉米良种选育、田间播种、墒情管理与成长追踪。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --green-900:#173d2b;
+    --green-800:#1f5a3c;
+    --green-700:#2a7a50;
+    --green-600:#35925f;
+    --green-500:#4cae74;
+    --green-100:#e6f5ea;
+    --gold:#c9922a;
+    --gold-soft:#f3dfb3;
+    --ink:#1b2420;
+    --ink-soft:#4a5a52;
+    --line:#d3e3d8;
+    --bg:#f6fbf7;
+    --bg-2:#eef6f0;
+    --white:#ffffff;
+    --shadow:0 10px 30px rgba(23,61,43,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--green-800);text-decoration:none;}
+  a:hover{color:var(--gold);}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;color:var(--green-900);}
+  p{margin:0 0 1em;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px;}
+
+  .wrap{width:min(1180px,92vw);margin:0 auto;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;padding:.7rem 0;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.55rem;
+    font-weight:800;font-size:1.06rem;letter-spacing:.02em;
+    color:var(--green-900);
+  }
+  .logo-mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+    background:linear-gradient(140deg,var(--green-600),var(--green-800));
+    display:grid;place-items:center;color:#fff;font-size:1.05rem;font-weight:800;
+    box-shadow:0 6px 14px rgba(31,90,60,.28);
+  }
+  .logo small{display:block;font-size:.68rem;font-weight:500;color:var(--ink-soft);letter-spacing:.12em;}
+  nav.primary ul{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap;}
+  nav.primary a{
+    display:block;padding:.5rem .78rem;border-radius:999px;
+    font-size:.93rem;color:var(--ink-soft);font-weight:600;transition:.22s;
+  }
+  nav.primary a:hover,nav.primary a:focus-visible{background:var(--green-100);color:var(--green-800);}
+  .nav-cta{
+    background:var(--green-700);color:#fff!important;padding:.55rem 1.05rem!important;
+    box-shadow:0 6px 16px rgba(42,122,80,.28);
+  }
+  .nav-cta:hover{background:var(--green-800)!important;color:#fff!important;transform:translateY(-1px);}
+  .burger{
+    display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+    background:var(--white);cursor:pointer;padding:0;place-items:center;
+  }
+  .burger span{display:block;width:20px;height:2px;background:var(--green-800);margin:3px auto;transition:.25s;border-radius:2px;}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg);}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1200px 480px at 82% -10%,rgba(201,146,42,.16),transparent 60%),
+      linear-gradient(160deg,var(--green-100) 0%,var(--bg) 48%,#eaf5ec 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,3vw,3rem);
+    align-items:center;padding:clamp(2rem,5vw,4.2rem) 0 clamp(2rem,5vw,3.6rem);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--white);border:1px solid var(--line);border-radius:999px;
+    padding:.36rem .9rem;font-size:.8rem;font-weight:700;color:var(--green-800);
+    letter-spacing:.06em;box-shadow:0 4px 14px rgba(23,61,43,.06);
+  }
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;}
+  .hero h1{
+    font-size:clamp(1.7rem,4.4vw,3rem);
+    margin:1rem 0 .8rem;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:normal;color:var(--green-700);position:relative;}
+  .hero h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:.06em;height:.32em;
+    background:var(--gold-soft);z-index:-1;border-radius:4px;
+  }
+  .hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:var(--ink-soft);max-width:36em;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.78rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:.22s;
+  }
+  .btn-primary{background:var(--green-700);color:#fff;box-shadow:0 10px 24px rgba(42,122,80,.28);}
+  .btn-primary:hover{background:var(--green-800);transform:translateY(-2px);color:#fff;}
+  .btn-ghost{background:var(--white);color:var(--green-800);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--green-500);background:#fff;transform:translateY(-2px);}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2rem;
+    border-top:1px dashed var(--line);padding-top:1.4rem;
+  }
+  .hero-stats b{display:block;font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--green-800);}
+  .hero-stats span{font-size:.8rem;color:var(--ink-soft);}
+  .hero-visual{position:relative;}
+  .hero-visual img{
+    border-radius:22px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/3.1;object-fit:cover;
+    border:1px solid var(--line);
+  }
+  .hero-badge{
+    position:absolute;left:-.6rem;bottom:1rem;background:var(--white);border-radius:14px;
+    padding:.7rem .95rem;box-shadow:var(--shadow);border:1px solid var(--line);
+    font-size:.82rem;font-weight:700;color:var(--green-800);display:flex;gap:.55rem;align-items:center;
+  }
+  .hero-badge b{color:var(--gold);font-size:1.05rem;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:clamp(2.4rem,6vw,4.6rem) 0;}
+  section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sec-head{max-width:52rem;margin-bottom:2rem;}
+  .sec-head h2{font-size:clamp(1.35rem,3vw,2rem);}
+  .sec-head p{color:var(--ink-soft);margin-bottom:0;}
+  .tag-line{
+    display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+    color:var(--gold);text-transform:uppercase;margin-bottom:.5rem;
+  }
+
+  /* ---------- Cards ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--green-500);}
+  .card h3{font-size:1.08rem;margin-bottom:.5rem;}
+  .card p{color:var(--ink-soft);font-size:.93rem;margin-bottom:0;}
+  .card .num{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:var(--green-100);color:var(--green-800);font-weight:800;margin-bottom:.9rem;
+  }
+
+  /* ---------- Filter + list ---------- */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;justify-content:space-between;
+    margin-bottom:1.5rem;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+  .chip{
+    border:1px solid var(--line);background:var(--white);color:var(--ink-soft);
+    padding:.45rem 1rem;border-radius:999px;font-size:.86rem;font-weight:600;cursor:pointer;
+    transition:.2s;
+  }
+  .chip:hover{border-color:var(--green-500);color:var(--green-800);}
+  .chip.active{background:var(--green-700);color:#fff;border-color:var(--green-700);box-shadow:0 6px 16px rgba(42,122,80,.25);}
+  .search-box{display:flex;gap:.5rem;align-items:center;flex:1 1 240px;max-width:360px;}
+  .search-box input{
+    width:100%;padding:.62rem 1rem;border-radius:999px;border:1px solid var(--line);
+    font-size:.92rem;background:var(--white);color:var(--ink);
+  }
+  .search-box input:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 4px rgba(76,174,116,.15);}
+  .hint{font-size:.82rem;color:var(--ink-soft);}
+  .post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .post{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;transition:.25s;
+  }
+  .post:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--green-500);}
+  .post img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+  .post-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+  .post-meta{font-size:.76rem;color:var(--gold);font-weight:800;letter-spacing:.06em;}
+  .post h3{font-size:1rem;margin:0;}
+  .post p{font-size:.88rem;color:var(--ink-soft);margin:0;flex:1;}
+  .post-actions{display:flex;gap:.4rem;align-items:center;padding-top:.6rem;border-top:1px dashed var(--line);margin-top:.3rem;flex-wrap:wrap;}
+  .mini{
+    border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);
+    border-radius:999px;padding:.3rem .72rem;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;
+    display:inline-flex;align-items:center;gap:.3rem;
+  }
+  .mini:hover{border-color:var(--green-500);color:var(--green-800);background:#fff;}
+  .mini.liked{background:#fdeaea;border-color:#e58b8b;color:#b53a3a;}
+  .mini.saved{background:var(--gold-soft);border-color:var(--gold);color:#7a5410;}
+  .empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--ink-soft);border:1px dashed var(--line);border-radius:var(--radius);}
+
+  /* ---------- Timeline ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+  .step{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem;position:relative;transition:.25s;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .step .badge{
+    font-size:.74rem;font-weight:800;color:var(--green-800);background:var(--green-100);
+    border-radius:999px;padding:.2rem .7rem;display:inline-block;margin-bottom:.7rem;
+  }
+  .step h3{font-size:1rem;margin-bottom:.4rem;}
+  .step p{font-size:.87rem;color:var(--ink-soft);margin:0;}
+
+  /* ---------- Feature split ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,3rem);align-items:center;}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;width:100%;}
+  .checklist li{
+    display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;
+    border-bottom:1px dashed var(--line);font-size:.94rem;color:var(--ink-soft);
+  }
+  .checklist li:last-child{border-bottom:0;}
+  .checklist li::before{
+    content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:var(--green-100);
+    color:var(--green-700);font-size:.8rem;font-weight:800;display:grid;place-items:center;margin-top:.15rem;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{border:1px solid var(--line);border-radius:var(--radius);background:var(--white);overflow:hidden;}
+  .faq-item + .faq-item{border-top:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+    padding:1.05rem 1.3rem;font-size:.98rem;font-weight:700;color:var(--green-900);
+    display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+    transition:.2s;
+  }
+  .faq-q:hover{background:var(--green-100);}
+  .faq-q span{color:var(--gold);font-size:1.2rem;line-height:1;transition:.25s;flex:0 0 auto;}
+  .faq-q[aria-expanded="true"] span{transform:rotate(45deg);}
+  .faq-a{padding:0 1.3rem;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s ease;}
+  .faq-a p{font-size:.92rem;color:var(--ink-soft);padding-bottom:1.1rem;margin:0;}
+  .faq-a.open{max-height:420px;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:linear-gradient(135deg,var(--green-800),var(--green-600));
+    color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+    display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between;
+    box-shadow:0 18px 40px rgba(23,61,43,.28);
+  }
+  .cta-band h2{color:#fff;margin-bottom:.4rem;}
+  .cta-band p{color:rgba(255,255,255,.86);margin:0;max-width:38em;}
+  .cta-band .btn{background:#fff;color:var(--green-800);}
+  .cta-band .btn:hover{background:var(--gold-soft);color:var(--green-900);}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:var(--green-900);color:#c9dbcf;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;margin-top:0;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem;}
+  footer.site h4{color:#fff;font-size:.96rem;margin:0 0 .9rem;letter-spacing:.04em;}
+  footer.site a{color:#c9dbcf;font-size:.88rem;display:inline-block;padding:.2rem 0;transition:.2s;}
+  footer.site a:hover{color:var(--gold-soft);}
+  footer.site p{font-size:.86rem;color:#a9c2b2;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#8fae9c;
+  }
+
+  /* ---------- Floating ---------- */
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.1rem;width:48px;height:48px;border-radius:50%;
+    border:0;background:var(--green-700);color:#fff;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 10px 24px rgba(23,61,43,.3);opacity:0;pointer-events:none;transform:translateY(12px);
+    transition:.28s;z-index:70;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .to-top:hover{background:var(--green-800);}
+
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+    background:var(--green-900);color:#fff;padding:.72rem 1.3rem;border-radius:999px;
+    font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(23,61,43,.35);
+    opacity:0;pointer-events:none;transition:.3s;z-index:90;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  .modal{
+    position:fixed;inset:0;background:rgba(15,32,24,.55);display:none;
+    place-items:center;padding:1.2rem;z-index:100;
+  }
+  .modal.open{display:grid;}
+  .modal-card{
+    background:#fff;border-radius:20px;max-width:440px;width:100%;padding:1.8rem;
+    box-shadow:0 30px 60px rgba(0,0,0,.28);position:relative;
+  }
+  .modal-card h3{margin-bottom:.4rem;}
+  .modal-card p{font-size:.92rem;color:var(--ink-soft);}
+  .modal-close{
+    position:absolute;top:.8rem;right:.8rem;width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem;color:var(--ink-soft);
+  }
+  .modal-close:hover{background:var(--green-100);color:var(--green-800);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2rem;}
+    .hero-visual{order:-1;}
+    .grid-3,.post-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:1.6rem;}
+  }
+  @media (max-width:768px){
+    .burger{display:grid;}
+    nav.primary{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);display:none;padding:.6rem 4vw 1rem;
+    }
+    nav.primary.open{display:block;}
+    nav.primary ul{flex-direction:column;align-items:stretch;gap:.2rem;}
+    nav.primary a{padding:.75rem .9rem;border-radius:10px;}
+    .nav-cta{text-align:center;justify-content:center;}
+  }
+  @media (max-width:640px){
+    .grid-2,.grid-3,.post-grid,.steps{grid-template-columns:1fr;}
+    .split{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:repeat(3,1fr);gap:.5rem;}
+    .hero-stats b{font-size:1.1rem;}
+    .foot-grid{grid-template-columns:1fr;}
+    .cta-band{flex-direction:column;align-items:flex-start;text-align:left;}
+    .toolbar{flex-direction:column;align-items:stretch;}
+    .search-box{max-width:none;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="建树在玉米地向小娥播种 首页">
+      <span class="logo-mark" aria-hidden="true">玉</span>
+      <span>建树在玉米地向小娥播种<small>FIELD CLASSROOM</small></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="primary-nav" aria-label="折叠导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="primary" id="primary-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">起源</a></li>
+        <li><a href="#practice">播种实务</a></li>
+        <li><a href="#records">田间记录</a></li>
+        <li><a href="#timeline">四月日程</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a class="nav-cta" href="#contact">预约观摩</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>2026 春季播种季 · 第 12 期田间课堂</span>
+        <h1>建树在玉米地向<em>小娥播种</em>，把一颗良种交给春天</h1>
+        <p class="lead">这是一份关于玉米播种的现场手记：从建树农业的选种、整地，到小娥农业示范田的墒情判断、播深控制与出苗追踪，完整记录“建树在玉米地向小娥播种”的全过程，让每一垄地都有据可依。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#records">进入田间记录</a>
+          <a class="btn btn-ghost" href="#practice">查看播种要点</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>28</b><span>块示范田已开播</span></div>
+          <div><b>4.2 cm</b><span>推荐播深区间</span></div>
+          <div><b>96.5%</b><span>出苗整齐度记录</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=70" alt="建树在玉米地向小娥播种的清晨田间，垄沟整齐待人下种" loading="eager">
+        <div class="hero-badge"><b>12</b> 个村组同步开播</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-line">Origins</span>
+        <h2>“建树在玉米地向小娥播种”到底讲的是什么</h2>
+        <p>它记录的是两个人、一片地和一套被验证过的播种方法：建树负责研判种源与地力，小娥负责落锄、下种与后续观察，二者在播种窗口期合流，形成可复用的玉米种植方案。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>先把地看明白</h3>
+          <p>建树在玉米地向小娥播种之前，先取五点的土样测定含水量与养分，判断 5–10 厘米土层是否达到 3–5 厘米含水量区间。地没看明白，再好的种子也白播。</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>再把种选准</h3>
+          <p>小娥农业示范田优先选择生育期与本地积温匹配的紧凑型品种，并核对芽率与净度。建树农业提供三组对照，把“凭经验”变成“凭记录”。</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>最后把株距定住</h3>
+          <p>播种当天用绳线定行、标尺定株，行距 60 厘米、株距 24–27 厘米，密度落在每亩 4200–4500 株。建树在玉米地向小娥播种时全程记录偏差，超出阈值即补种。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice split -->
+  <section class="alt" id="practice">
+    <div class="wrap split">
+      <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=1000&q=70" alt="玉米播种前的深松整地与垄沟照片，土层松碎适合建树小娥播种作业" loading="lazy">
+      <div>
+        <span class="tag-line">Practice</span>
+        <h2>播种实务：四步落地的田间清单</h2>
+        <p>建树在玉米地向小娥播种并不靠单一动作完成，而是由整地、基肥、下种、覆土四个环节串联。每一步都设置可核对的检查点，避免播种结束才发现误差。</p>
+        <ul class="checklist">
+          <li>整地：深松 25–30 厘米，地表细碎无大坷垃，确保播种机行走平稳、播深一致。</li>
+          <li>基肥：有机肥与磷钾肥分层施入，种肥隔离 5 厘米以上，防止烧芽。</li>
+          <li>下种：播深控制在 4–5 厘米，墒情偏差时做前后微调，逐行核对落粒。</li>
+          <li>覆土：覆土均匀镇压到位，播后若遇连续干燥，及时浅灌造墒。</li>
+        </ul>
+        <p style="margin-top:1.1rem;">小娥农业对本季“建树在玉米地向小娥播种”的复盘显示，播深一致性与土壤含水量是影响出苗整齐度的两个主因，二者任一失控，都会直接拉低后期田间管理效率。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Records with filter/search -->
+  <section id="records">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-line">Field Notes</span>
+        <h2>田间记录：建树小娥播种现场档案</h2>
+        <p>以下按地块阶段整理了本季“建树在玉米地向小娥播种”的现场记录，可按主题筛选或直接搜索，查看对应地块的播种参数与后续观察。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="主题筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="soil">墒情与整地</button>
+          <button class="chip" data-filter="seed">种源选择</button>
+          <button class="chip" data-filter="depth">播深控制</button>
+          <button class="chip" data-filter="grow">出苗追踪</button>
+        </div>
+        <div class="search-box">
+          <label class="hint" for="search" style="position:absolute;left:-9999px;">搜索田间记录</label>
+          <input id="search" type="search" placeholder="搜索地块、关键词，如：播深">
+        </div>
+      </div>
+
+      <div class="post-grid" id="postGrid">
+
+        <article class="post" data-cat="soil" data-keywords="墒情 整地 土壤 含水量 垄沟">
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=70" alt="机械深松整地后的玉米地块，土壤含水量适中利于建树小娥播种" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">墒情与整地</span>
+            <h3>第 3 号地块：深松后的墒情刚好</h3>
+            <p>建树在玉米地向小娥播种前一日测得 5 厘米土层含水量 19.4%，10 厘米 22.1%。地块经深松后土层松碎，落粒不容易滚偏，被列为本季优先开播地块。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="42">♡ 点赞 <b>42</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="seed" data-keywords="种源 品种 芽率 净度 对照">
+          <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=800&q=70" alt="玉米种子选种与芽率检测台面，供建树农业小娥农业示范田使用" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">种源选择</span>
+            <h3>种源对照：三个品种的同田比较</h3>
+            <p>小娥农业将三个生育期相近的品种同田试播，建树负责记录出苗时间与整齐度。芽率、净度、粒型三项指标全部登记在案，为下一季扩种提供依据。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="36">♡ 点赞 <b>36</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="depth" data-keywords="播深 落粒 镇压 覆土">
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=70" alt="播种机在玉米地行进并控制播深的作业画面" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">播深控制</span>
+            <h3>播深 4.2 厘米：为什么不是越深越好</h3>
+            <p>田间测试显示，播深超过 6 厘米时出苗延迟明显。建树把“建树在玉米地向小娥播种”的播深锁定在 4–5 厘米，靠播前微调机具解决土块带来的深浅不一。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="58">♡ 点赞 <b>58</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="grow" data-keywords="出苗 追踪 整齐度 补种">
+          <img src="https://images.unsplash.com/photo-1502741224143-90386d7f8c82?auto=format&fit=crop&w=800&q=70" alt="玉米幼苗破土成行的田间照片，用于出苗整齐度追踪" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">出苗追踪</span>
+            <h3>播后第七天：第一片真叶展开</h3>
+            <p>小娥农业在播后第七天逐行清点，缺苗断垄处标记补种。建树同步记录温度与降水，解释为何部分垄出苗稍晚，并保留原始数据供下季参照。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="71">♡ 点赞 <b>71</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="soil" data-keywords="基肥 磷钾 隔离 施肥">
+          <img src="https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&fit=crop&w=800&q=70" alt="玉米地边施入基肥并保持种肥隔离的作业现场" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">墒情与整地</span>
+            <h3>基肥分层，种肥隔离五厘米</h3>
+            <p>建树在玉米地向小娥播种当天，把有机肥与磷钾肥提前一天分层施入。种肥保持安全距离，避免高浓度肥料贴近种子造成芽势受损。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="29">♡ 点赞 <b>29</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="seed" data-keywords="积温 生育期 区域 适配">
+          <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=800&q=70" alt="农户在玉米地边核对种子包装与生育期信息" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">种源选择</span>
+            <h3>生育期与积温：先算账再播种</h3>
+            <p>小娥农业把本地近十年积温数据摊开对照，去除生育期偏长的品种。建树建议以“安全成熟”为硬标准，宁可略早，也不让秋霜抢在灌浆前头。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="47">♡ 点赞 <b>47</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="depth" data-keywords="株距 密度 定行 标尺">
+          <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=800&q=70" alt="用绳线定行与标尺定株距的玉米播种准备场景" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">播深控制</span>
+            <h3>密度 4200 株：株距的取与舍</h3>
+            <p>行距 60 厘米时株距落在 24–27 厘米，建树在玉米地向小娥播种时坚持用标尺逐段复核，宁慢不赶，因为密度偏差会在后期无法弥补。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="63">♡ 点赞 <b>63</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="grow" data-keywords="补种 缺苗 断垄 记录">
+          <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=70" alt="农户蹲在玉米垄间检查缺苗并标记补种位置" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">出苗追踪</span>
+            <h3>缺苗断垄的补种窗口只有三天</h3>
+            <p>建树与小娥约定：一旦发现连续三株空位立即标记，补种在三天内完成。超过窗口再补，长势差距会被拉大，反而增加后期管理成本。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="34">♡ 点赞 <b>34</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="soil" data-keywords="镇压 覆土 细碎 地表">
+          <img src="https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?auto=format&fit=crop&w=800&q=70" alt="播种后覆土镇压完成的平整玉米地块" loading="lazy">
+          <div class="post-body">
+            <span class="post-meta">墒情与整地</span>
+            <h3>覆土镇压：把种子和土壤贴紧</h3>
+            <p>建树在玉米地向小娥播种的最后一步是覆土镇压。土壤与种子接触紧密，出苗才齐；镇压过度板结又会阻碍顶土，力度需要现场把握。</p>
+            <div class="post-actions">
+              <button class="mini like" data-n="25">♡ 点赞 <b>25</b></button>
+              <button class="mini save">☆ 收藏</button>
+              <button class="mini copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="alt" id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-line">Schedule</span>
+        <h2>播种季四月日程：从开播到查苗</h2>
+        <p>建树在玉米地向小娥播种的节奏由天气与墒情共同决定，日程是参考线，不是死规定。以下四段是本季的实际推进方式。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="badge">第 1 周</span>
+          <h3>整地与取土</h3>
+          <p>深松、清茬、五点取土测含水量，确认墒情后锁定开播地块顺序。</p>
+        </div>
+        <div class="step">
+          <span class="badge">第 2 周</span>
+          <h3>机具与种子到位</h3>
+          <p>核对芽率与净度，调试播种机播深与排种量，做小面积试播验证。</p>
+        </div>
+        <div class="step">
+          <span class="badge">第 3 周</span>
+          <h3>集中播种</h3>
+          <p>建树在玉米地向小娥播种进入高峰，逐垄记录播深、株距与天气情况。</p>
+        </div>
+        <div class="step">
+          <span class="badge">第 4 周</span>
+          <h3>查苗与补种</h3>
+          <p>逐行清点出苗数，标记缺苗断垄，三天内完成补种并复盘整季数据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand story / 合作 -->
+  <section id="story">
+    <div class="wrap split">
+      <div>
+        <span class="tag-line">Team</span>
+        <h2>建树农业 × 小娥农业：一块地，两种视角</h2>
+        <p>建树农业擅长种源筛选与地力评估，习惯用数据说话；小娥农业扎根田间，熟悉每一块地的脾气。两者在“建树在玉米地向小娥播种”这件事上分工明确，又互相校验。</p>
+        <p>本季他们共同完成了 28 块示范田的播种记录，涵盖墒情、播深、株距、出苗四项核心指标。所有记录都保留原始时间戳，便于回看天气与操作之间的因果关系。</p>
+        <p>他们相信，播种是一次性的窗口，错过就不再来，所以宁可多花半天核对，也不愿留下整季的遗憾。</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=70" alt="建树农业与小娥农业成员在玉米地边讨论播种参数的合影" loading="lazy">
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-line">FAQ</span>
+        <h2>关于播种的常见问答</h2>
+        <p>问题来自观摩现场与田间课堂的提问，答案基于建树在玉米地向小娥播种本季的实际经验整理。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">什么时候开始播种最合适？<span>+</span></button>
+          <div class="faq-a"><p>以 5–10 厘米土层平均地温稳定在 10℃ 以上、且未来一周无强降水预报为基本条件。建树在玉米地向小娥播种本季选择在墒情达标后连续晴天开播，避免播后遇雨造成地表板结。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">播深为什么定在 4–5 厘米？<span>+</span></button>
+          <div class="faq-a"><p>过浅容易失墒，出苗不齐；过深则耗力大、出苗延迟。4–5 厘米兼顾湿度与顶土效率，遇到土壤偏干时可在区间内取深值，偏湿时取浅值，但需逐垄核对。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">株距和密度该如何取舍？<span>+</span></button>
+          <div class="faq-a"><p>行距 60 厘米、株距 24–27 厘米对应每亩 4200–4500 株，适合紧凑型品种与中等肥力地块。地力偏低宜取下限，水肥充足可适当上调，但不宜超过品种耐受范围。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">出苗不齐应如何处理？<span>+</span></button>
+          <div class="faq-a"><p>先判断原因：是播深偏差、墒情不均还是种肥接触。小娥农业的做法是逐行清点并标记断垄，三天内补种，同时保留原始数据，供下一季调整播深与镇压强度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何参加田间课堂观摩？<span>+</span></button>
+          <div class="faq-a"><p>可点击页面下方“预约观摩”按钮提交信息，建树农业与小娥农业会在播种窗口期前统一安排时间，观摩内容包括土样判读、播深实测与株距复核三个环节。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>想现场看一次“建树在玉米地向小娥播种”？</h2>
+          <p>留下联系方式，播种季开放观摩名额。你可以亲手参与播深测量、株距复核与播种记录，把经验带回去。</p>
+        </div>
+        <button class="btn" id="openModal">预约观摩</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>建树在玉米地向小娥播种</h4>
+        <p>一份关于玉米良种选育、田间播种与成长追踪的现场记录，由建树农业与小娥农业共同整理。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#about">起源</a></li>
+          <li><a href="#practice">播种实务</a></li>
+          <li><a href="#records">田间记录</a></li>
+          <li><a href="#timeline">四月日程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>播种要点</h4>
+        <ul>
+          <li><a href="#practice">土壤墒情判断</a></li>
+          <li><a href="#practice">播深与株距控制</a></li>
+          <li><a href="#records">出苗整齐度追踪</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与关注</h4>
+        <ul>
+          <li><a href="#contact">预约田间观摩</a></li>
+          <li><a href="#records">查阅田间档案</a></li>
+          <li><a href="#story">了解团队分工</a></li>
+        </ul>
+        <p style="margin-top:.8rem;">更新于 2026 年 12 月 3 日</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 建树农业 · 小娥农业 田间课堂</span>
+      <span>玉米播种指南 · 建树在玉米地向小娥播种</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">预约田间观摩</h3>
+    <p>播种季观摩名额有限，每场不超过 20 人。提交后由建树农业与小娥农业统一安排，观摩内容包含土样判读、播深实测与株距复核。</p>
+    <form id="signupForm">
+      <label for="name" style="font-size:.85rem;font-weight:700;color:var(--ink);display:block;margin-bottom:.3rem;">称呼</label>
+      <input id="name" type="text" required placeholder="请输入您的称呼" style="width:100%;padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px;margin-bottom:.9rem;font-size:.92rem;">
+      <label for="phone" style="font-size:.85rem;font-weight:700;color:var(--ink);display:block;margin-bottom:.3rem;">联系方式</label>
+      <input id="phone" type="text" required placeholder="手机或邮箱" style="width:100%;padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px;margin-bottom:1.2rem;font-size:.92rem;">
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">提交预约</button>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "建树在玉米地向小娥播种",
+  "alternateName": "建树农业 · 小娥农业 田间课堂",
+  "url": "https://www.jianshu-agri.example/",
+  "description": "记录玉米良种选育、田间播种、墒情管理与出苗追踪的田间课堂实践。",
+  "foundingDate": "2026",
+  "areaServed": "中国",
+  "knowsAbout": ["玉米播种", "玉米种植指南", "土壤墒情", "播深控制", "出苗追踪"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "建树在玉米地向小娥播种",
+  "url": "https://www.jianshu-agri.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.jianshu-agri.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('primary-nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var posts = Array.prototype.slice.call(document.querySelectorAll('.post'));
+  var grid = document.getElementById('postGrid');
+  var searchInput = document.getElementById('search');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var catOk = (activeFilter === 'all') || (p.dataset.cat === activeFilter);
+      var text = (p.textContent + ' ' + (p.dataset.keywords||'')).toLowerCase();
+      var qOk = !q || text.indexOf(q) > -1;
+      var show = catOk && qOk;
+      p.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var empty = grid.querySelector('.empty');
+    if(visible === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '没有找到匹配的田间记录，换个关键词试试，例如“播深”“墒情”或“补种”。';
+        grid.appendChild(empty);
+      }
+    } else if(empty){
+      empty.remove();
+    }
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      activeFilter = c.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 / 收藏 / 复制 */
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var countEl = btn.querySelector('b');
+      var n = parseInt(btn.dataset.n, 10) || 0;
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        n = n - 1;
+        btn.innerHTML = '♡ 点赞 <b>' + n + '</b>';
+        btn.dataset.n = n;
+      } else {
+        btn.classList.add('liked');
+        n = n + 1;
+        btn.innerHTML = '♥ 已赞 <b>' + n + '</b>';
+        btn.dataset.n = n;
+        showToast('已为这条田间记录点赞');
+      }
+    }
+    if(btn.classList.contains('save')){
+      var on = btn.classList.toggle('saved');
+      btn.innerHTML = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏夹' : '已取消收藏');
+    }
+    if(btn.classList.contains('copy')){
+      var title = btn.closest('.post').querySelector('h3').textContent;
+      var url = location.href.split('#')[0] + '#records';
+      var text = title + ' - ' + url;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('链接已复制：' + title);
+        }, function(){
+          showToast('复制失败，请手动复制地址');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); showToast('链接已复制：' + title); }
+        catch(err){ showToast('复制失败，请手动复制地址'); }
+        ta.remove();
+      }
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if(expanded){
+        panel.classList.remove('open');
+      } else {
+        panel.classList.add('open');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 预约弹窗 */
+  var modal = document.getElementById('modal');
+  var openModalBtn = document.getElementById('openModal');
+  var closeModalBtn = document.getElementById('modalClose');
+  var form = document.getElementById('signupForm');
+
+  function openModal(){
+    modal.classList.add('open');
+    document.getElementById('name').focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+  }
+  openModalBtn.addEventListener('click', openModal);
+  closeModalBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal();
+    form.reset();
+    showToast('预约信息已提交，我们会尽快与您联系');
+  });
+})();
+</script>
+
+</body>
+</html>
