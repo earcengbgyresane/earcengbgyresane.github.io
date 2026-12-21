@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源开发系统_企业级开源开发平台选型指南_开源开发协作与私有化部署</title>
+<meta name="description" content="澜鲸开源开发系统官方站，提供企业级开源开发平台、代码协作、CI/CD流水线、私有化部署与安全审计能力，助力研发团队高效落地开源开发流程。">
+<meta name="keywords" content="开源开发系统,开源开发平台,企业级开源开发平台,代码托管,私有化部署,CI/CD">
+<meta name="theme-color" content="#0f3d6e">
+<link rel="canonical" href="https://www.lanjing-open.dev/">
+<meta property="og:title" content="澜鲸开源开发系统 — 企业级开源开发平台">
+<meta property="og:description" content="开源开发系统让代码托管、评审、流水线与安全审计统一在一个平台内，支持私有化部署与开放 API。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "澜鲸开源开发系统",
+      "alternateName": "Lanjing Open Dev",
+      "url": "https://www.lanjing-open.dev/",
+      "logo": "https://www.lanjing-open.dev/logo.svg",
+      "description": "面向企业研发团队的开源开发系统，提供代码托管、代码评审、CI/CD、制品库与安全审计的一体化开源开发平台。",
+      "foundingDate": "2018-05-16",
+      "areaServed": "CN",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "商务咨询",
+        "email": "hello@lanjing-open.dev",
+        "telephone": "+86-400-820-9600",
+        "availableLanguage": ["zh-CN"]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "name": "澜鲸开源开发系统",
+      "url": "https://www.lanjing-open.dev/",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.lanjing-open.dev/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "开源开发系统和自建代码托管工具相比有什么差异？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "开源开发系统把代码托管、评审、流水线、制品与审计放在同一权限模型下，减少多套工具之间的账号与权限割裂，并提供可视化审计链路。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "私有化部署是否需要额外购买组件？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "社区版与商业版均支持私有化部署，基础组件包含代码托管、评审、仓库镜像、密钥管理与审计日志，流水线执行节点可按团队规模弹性扩容。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何从现有平台迁移历史仓库与工单？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "迁移工具支持按仓库批量导入代码、分支、标签、合并请求与工单记录，并提供迁移前后校验报告，支持灰度切换。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#0f3d6e;
+  --brand-2:#1267a8;
+  --brand-3:#2e9bd6;
+  --accent:#e0803a;
+  --accent-soft:#fdf1e6;
+  --ink:#14202c;
+  --ink-2:#3d4c5c;
+  --ink-3:#6a7a8a;
+  --line:#d7e1ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --ok:#12805c;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(15,61,110,.09);
+  --shadow-lg:0 16px 44px rgba(15,61,110,.16);
+  --max:1180px;
+  --fs:clamp(15px,.42vw + 13.6px,17px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-size:var(--fs);line-height:1.85;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+h1,h2,h3{line-height:1.35;color:var(--brand);margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,2.2vw,1.85rem)}
+h3{font-size:clamp(1.05rem,1.4vw,1.22rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+.wrap{width:min(92%,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.06rem;color:var(--brand);letter-spacing:.02em}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),var(--brand-3));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:.95rem;color:var(--brand);cursor:pointer;
+}
+.main-nav{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto}
+.main-nav a{
+  padding:.4rem .72rem;border-radius:8px;color:var(--ink-2);font-size:.95rem;
+  transition:background .18s,color .18s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:#e8f1f8;color:var(--brand)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#eaf3fa;
+  background:linear-gradient(120deg,#0b2c50 0%,#12476f 48%,#1a6fa8 100%);}
+.hero::after{
+  content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:radial-gradient(circle at 18% 20%,#ffffff 0 1px,transparent 2px),
+    radial-gradient(circle at 70% 60%,#ffffff 0 1px,transparent 2px);
+  background-size:52px 52px,80px 80px;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:clamp(2.4rem,6vw,4.6rem) 0}
+.hero h1{color:#fff;font-size:clamp(1.6rem,3.4vw,2.6rem);margin-bottom:.6rem}
+.hero .kicker{display:inline-block;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#bcdcf5;border:1px solid rgba(188,220,245,.45);border-radius:99px;padding:.2rem .8rem;margin-bottom:1rem}
+.hero p{color:#d3e6f5;max-width:46ch}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.25rem;border-radius:11px;
+  font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:transform .16s,box-shadow .16s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#24150a}
+.btn-primary:hover{background:#f0913f;transform:translateY(-2px);box-shadow:0 10px 22px rgba(224,128,58,.35);color:#24150a}
+.btn-ghost{background: rgba(255,255,255,.08);color:#eaf3fa;border-color:rgba(234,243,250,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);color:#fff}
+.btn-solid{background:var(--brand);color:#fff}
+.btn-solid:hover{background:var(--brand-2);color:#fff;transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;backdrop-filter:blur(6px);box-shadow:var(--shadow-lg);
+}
+.hero-card h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.hero-list{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.hero-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;color:#dcebf7}
+.hero-list b{color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:#7fd0f7;margin-top:.55rem;flex:0 0 auto}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.2)}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats strong{font-size:1.4rem;color:#fff;line-height:1.2}
+.hero-stats span{font-size:.82rem;color:#b9d7ee}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+.sec-head{max-width:66ch;margin-bottom:1.8rem}
+.sec-head .eyebrow{color:var(--brand-2);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.sec-head h2{margin-top:.35rem}
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* feature grid */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem;
+  transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#b9d3e8}
+.card .ico{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:.8rem;
+  background:linear-gradient(140deg,#e6f2fa,#d2e8f7);color:var(--brand);font-weight:800;font-size:1rem;
+}
+.card h3{margin-bottom:.45rem}
+.card p{font-size:.93rem;margin-bottom:0;color:var(--ink-2)}
+.card .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.tag{font-size:.76rem;background:#eef5fb;color:var(--brand-2);border:1px solid #d3e5f3;border-radius:99px;padding:.12rem .6rem}
+
+/* filter + search */
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.3rem}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:11px;padding:.4rem .7rem;flex:1 1 240px;max-width:420px}
+.search-box input{border:0;outline:0;font-size:.95rem;flex:1;background:transparent;color:var(--ink)}
+.chip-row{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:99px;
+  padding:.32rem .85rem;font-size:.85rem;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-note{font-size:.86rem;color:var(--ink-3);margin:0 0 .9rem}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:1.6rem;text-align:center;color:var(--ink-3);display:none}
+.empty.is-show{display:block}
+
+/* solutions grid with figures */
+.solution{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+}
+.solution:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.solution figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#e6f0f8}
+.solution figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.solution:hover figure img{transform:scale(1.05)}
+.solution .body{padding:1.15rem 1.25rem 1.3rem}
+.solution h3{margin-bottom:.4rem}
+.solution p{font-size:.93rem;margin-bottom:.8rem}
+.meta-row{display:flex;gap:.9rem;align-items:center;font-size:.82rem;color:var(--ink-3);flex-wrap:wrap}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  border-radius:99px;padding:.22rem .7rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:.18s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.is-liked{background:var(--accent-soft);border-color:var(--accent);color:#a85c1d;font-weight:700}
+
+/* timeline */
+.timeline{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.timeline li{
+  background:#fff;border-left:4px solid var(--brand-3);border-radius:10px;padding:.9rem 1.1rem;
+  box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;
+}
+.timeline .yr{font-weight:800;color:var(--brand);font-size:.95rem;min-width:64px}
+.timeline h3{font-size:1rem;margin-bottom:.25rem}
+.timeline p{margin:0;font-size:.92rem}
+
+/* quote / review */
+.review{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;
+  display:flex;flex-direction:column;gap:.7rem;transition:box-shadow .2s,transform .2s;
+}
+.review:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.review blockquote{margin:0;font-size:.95rem;color:var(--ink-2);border-left:3px solid var(--accent);padding-left:.85rem}
+.who{display:flex;align-items:center;gap:.7rem}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#dbe8f3}
+.who strong{display:block;font-size:.92rem;color:var(--ink)}
+.who span{font-size:.8rem;color:var(--ink-3)}
+
+/* comparison table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+caption{text-align:left;padding:.9rem 1.1rem;color:var(--ink-3);font-size:.86rem}
+th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:#eef5fb;color:var(--brand);font-size:.9rem}
+tbody tr:hover{background:#f7fbfe}
+td.yes{color:var(--ok);font-weight:700}
+td.no{color:#a04a2a}
+
+/* faq */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:11px;padding:.2rem 1.1rem;margin-bottom:.75rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:#b3d1e8;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--brand);padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.3rem;color:var(--brand-3);transition:transform .2s}
+.faq details[open] summary::after{content:"−";transform:rotate(0)}
+.faq p{padding-bottom:.6rem;margin:0;font-size:.93rem}
+
+/* cta */
+.cta{
+  background:linear-gradient(120deg,#0d3557,#14628f);color:#e8f3fb;border-radius:18px;
+  padding:clamp(1.6rem,4vw,2.8rem);display:grid;grid-template-columns:1.15fr .85fr;gap:1.8rem;align-items:center;
+}
+.cta h2{color:#fff;margin-bottom:.5rem}
+.cta p{color:#cbe2f4}
+.cta-form{display:grid;gap:.7rem}
+.cta-form input{
+  width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);color:#fff;font-size:.94rem;
+}
+.cta-form input::placeholder{color:#b6d2e8}
+.cta-form input:focus{outline:3px solid #7fd0f7;outline-offset:1px}
+.form-hint{font-size:.82rem;color:#a9c9e2;min-height:1.2em}
+
+/* footer */
+.site-footer{background:#0a2438;color:#b9cfe1;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+.site-footer p{color:#9fb9cd;font-size:.9rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.site-footer a{color:#a8c3d8;font-size:.9rem}
+.site-footer a:hover{color:#8fd0f5}
+.copy{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.83rem;color:#88a4ba}
+.footer-tools{display:flex;gap:.6rem;flex-wrap:wrap}
+.footer-tools button{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#cfe3f2;
+  border-radius:9px;padding:.35rem .8rem;font-size:.83rem;cursor:pointer;transition:.18s;
+}
+.footer-tools button:hover{background:rgba(255,255,255,.18);color:#fff}
+.footer-tools button.is-fav{background:var(--accent);border-color:var(--accent);color:#2a1a0c;font-weight:700}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#10283c;color:#eaf4fb;padding:.62rem 1.1rem;border-radius:99px;font-size:.88rem;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);transition:opacity .25s,transform .25s;z-index:80;max-width:88vw;
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.15rem;cursor:pointer;z-index:70;
+  box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transition:.25s;
+}
+.to-top.is-show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--brand-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.is-in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .main-nav{
+    width:100%;margin-left:0;display:none;flex-direction:column;gap:.15rem;
+    border-top:1px solid var(--line);padding-top:.5rem;
+  }
+  .main-nav.is-open{display:flex}
+  .main-nav a{padding:.6rem .7rem;font-size:.95rem}
+  .hero-stats{gap:1rem}
+  .hero-stats strong{font-size:1.2rem}
+  .footer-grid{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:.3rem}
+  section{padding:1.9rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="开源开发系统 首页">
+      <span class="logo-mark" aria-hidden="true">澜</span>
+      <span>开源开发系统</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#capability">核心能力</a>
+      <a href="#scenarios">场景方案</a>
+      <a href="#roadmap">演进路线</a>
+      <a href="#voices">用户实测</a>
+      <a href="#compare">版本对比</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系咨询</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="kicker">开源开发系统 · 一体化研发底座</span>
+        <h1>开源开发系统，把代码协作与交付链路收进一个平台</h1>
+        <p>澜鲸开源开发系统面向企业级研发团队，把代码托管、合并请求评审、CI/CD 流水线、制品仓库、密钥管理与安全审计统一在一套权限模型下。无论团队使用公有云还是完全内网的私有化部署，都能在同一个开源开发平台里完成从分支提交到上线发布的全过程。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">预约私有化部署演示</a>
+          <a class="btn btn-ghost" href="#capability">查看核心能力</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>8 年</strong><span>开源开发系统研发积累</span></div>
+          <div><strong>3,200+</strong><span>企业研发团队在用</span></div>
+          <div><strong>99.98%</strong><span>代码托管年度可用率</span></div>
+          <div><strong>1,400+</strong><span>开放 API 与集成项</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="平台要点速览">
+        <h3>一次部署，覆盖研发全链路</h3>
+        <ul class="hero-list">
+          <li><span class="dot" aria-hidden="true"></span><span><b>代码托管</b>：Git 仓库、分支保护、大文件与仓库镜像一键同步。</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>评审协作</b>：行级评论、评审人规则、自动检查门禁。</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>流水线</b>：分布式执行节点，秒级排队，跨语言构建缓存。</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>安全审计</b>：依赖成分分析、密钥扫描与操作留痕。</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>开放集成</b>：REST/GraphQL 接口，兼容主流即时通讯与工单工具。</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="capability" class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Core Capability</span>
+        <h2>开源开发系统的六个核心能力</h2>
+        <p>开源开发平台的价值不在功能数量，而在各环节是否共享同一套身份、权限与审计记录。澜鲸将这些能力做成可独立启用的模块，按团队规模逐步开启，避免一次性改造带来的阵痛。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <label class="skip" for="capSearch">搜索核心能力</label>
+          <input id="capSearch" type="search" placeholder="搜索能力关键词，例如：评审、镜像、审计" autocomplete="off">
+        </div>
+        <div class="chip-row" id="chipRow" role="group" aria-label="按类别筛选能力">
+          <button class="chip is-active" data-cat="all" type="button">全部</button>
+          <button class="chip" data-cat="code" type="button">代码</button>
+          <button class="chip" data-cat="flow" type="button">交付</button>
+          <button class="chip" data-cat="sec" type="button">安全</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" role="status" aria-live="polite">当前展示全部 6 项核心能力。</p>
+
+      <div class="grid grid-3" id="capGrid">
+        <article class="card reveal" data-cat="code">
+          <div class="ico" aria-hidden="true">仓</div>
+          <h3>企业级代码托管</h3>
+          <p>支持多租户、组织与子项目三级结构，仓库容量无硬性上限。分支保护规则可细化到指定路径与指定评审人，大仓库浅克隆与增量同步把首次拉取时间压缩到分钟级。</p>
+          <div class="tags"><span class="tag">Git 仓库</span><span class="tag">分支保护</span><span class="tag">仓库镜像</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="code">
+          <div class="ico" aria-hidden="true">评</div>
+          <h3>合并请求与评审</h3>
+          <p>行级评论支持待办标记与一键解决，评审人按代码归属自动推荐。检查门禁可配置为必须通过单元测试、静态扫描与版权合规检查，避免评审变成形式化签字。</p>
+          <div class="tags"><span class="tag">代码评审</span><span class="tag">检查门禁</span><span class="tag">归属规则</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="flow">
+          <div class="ico" aria-hidden="true">流</div>
+          <h3>CI/CD 流水线</h3>
+          <p>流水线以声明式配置定义阶段与依赖，执行节点可弹性扩缩。构建缓存按依赖指纹复用，跨语言模板覆盖 Java、Go、Node.js 与 Python 常见工程结构。</p>
+          <div class="tags"><span class="tag">流水线</span><span class="tag">构建缓存</span><span class="tag">弹性节点</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="flow">
+          <div class="ico" aria-hidden="true">库</div>
+          <h3>制品与依赖治理</h3>
+          <p>制品库统一管理镜像、包与构建产物，支持按环境晋级与回滚。依赖清单给出直接依赖与传递依赖的版本分布，帮助团队看清“哪些组件在拖后腿”。</p>
+          <div class="tags"><span class="tag">制品库</span><span class="tag">版本晋级</span><span class="tag">依赖清单</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="sec">
+          <div class="ico" aria-hidden="true">安</div>
+          <h3>安全与合规审计</h3>
+          <p>提交前密钥扫描、依赖成分分析与许可证识别在流水线内闭环。全部敏感操作写入不可篡改审计日志，支持按人、按仓库、按时间维度导出，满足内外部审计要求。</p>
+          <div class="tags"><span class="tag">密钥扫描</span><span class="tag">成分分析</span><span class="tag">审计日志</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="sec">
+          <div class="ico" aria-hidden="true">联</div>
+          <h3>开放 API 与生态集成</h3>
+          <p>提供 REST 与 GraphQL 双协议接口，Webhook 事件可订阅仓库、评审与流水线状态。可与即时通讯、工单系统、指标看板对接，把研发数据回流到管理视角。</p>
+          <div class="tags"><span class="tag">REST API</span><span class="tag">Webhook</span><span class="tag">单点登录</span></div>
+        </article>
+      </div>
+      <div class="empty" id="capEmpty">没有匹配的能力项，换个关键词试试，例如“审计”或“流水线”。</div>
+    </div>
+  </section>
+
+  <section id="scenarios">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Scenarios</span>
+        <h2>四类典型场景，看开源开发平台如何落地</h2>
+        <p>不同团队的起点差别很大：有的已被多套工具割裂，有的正在从零建立研发规范。以下场景来自真实交付经验的归纳，可作为开源开发系统选型时的对照参考。</p>
+      </div>
+
+      <div class="grid grid-2" id="scenarioGrid">
+        <article class="solution reveal" data-tag="code">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=70" alt="研发团队在显示器前进行代码评审与分支讨论" loading="lazy" width="900" height="506">
+          </figure>
+          <div class="body">
+            <h3>多团队协作的统一代码底座</h3>
+            <p>集团下多个事业部分散维护各自的代码托管工具，账号体系与权限规则互不相通。迁移到统一的开源开发系统后，组织架构同步一次即可，评审记录与审计链路集中呈现，跨团队复用组件时不再需要重复申请权限。</p>
+            <div class="meta-row">
+              <button class="like-btn" type="button" data-like="18"><span aria-hidden="true">♡</span> <span class="num">18</span> 有用</button>
+              <span>代码托管 · 组织架构同步</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="solution reveal" data-tag="flow">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70" alt="工程师查看构建流水线与部署状态面板" loading="lazy" width="900" height="506">
+          </figure>
+          <div class="body">
+            <h3>内网环境下的自动化交付</h3>
+            <p>金融与能源类企业要求研发全流程在内网完成。开源开发系统支持离线镜像安装，流水线执行节点部署在隔离网段，制品晋级需经过审批节点，既保留自动化效率，也满足变更可追溯的管理要求。</p>
+            <div class="meta-row">
+              <button class="like-btn" type="button" data-like="24"><span aria-hidden="true">♡</span> <span class="num">24</span> 有用</button>
+              <span>私有化部署 · 审批节点</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="solution reveal" data-tag="sec">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=70" alt="安全人员在终端检查依赖扫描与密钥泄露告警" loading="lazy" width="900" height="506">
+          </figure>
+          <div class="body">
+            <h3>依赖安全与许可证合规治理</h3>
+            <p>开源组件引入带来的风险常被低估。平台在合并请求阶段即给出新增依赖的成分报告与许可证提示，高危问题阻断合并，中低危问题生成待办跟踪，治理动作前移到编码阶段，而不是等到上线前突击整改。</p>
+            <div class="meta-row">
+              <button class="like-btn" type="button" data-like="15"><span aria-hidden="true">♡</span> <span class="num">15</span> 有用</button>
+              <span>成分分析 · 许可证识别</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="solution reveal" data-tag="flow">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=70" alt="产品与研发人员在白板前梳理研发流程与接口设计" loading="lazy" width="900" height="506">
+          </figure>
+          <div class="body">
+            <h3>从工具堆叠到研发数据可视</h3>
+            <p>工具分散时，评审时长、流水线失败率、发布频率等指标难以汇总。平台内置研发度量看板，按仓库与团队聚合数据，管理层看到的是趋势而非零散截图，迭代复盘也更有依据。</p>
+            <div class="meta-row">
+              <button class="like-btn" type="button" data-like="21"><span aria-hidden="true">♡</span> <span class="num">21</span> 有用</button>
+              <span>研发度量 · 数据聚合</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Roadmap</span>
+        <h2>开源开发系统的演进路线</h2>
+        <p>平台能力按年迭代，兼容既有接口与配置，升级过程不重置权限与历史数据。以下节点记录了开源开发系统在协作、性能与治理方向上的关键推进。</p>
+      </div>
+      <ul class="timeline">
+        <li class="reveal"><span class="yr">2026.11</span><div><h3>分布式评审引擎上线</h3><p>合并请求评审引入并行检查调度，热仓库的评审等待时间明显下降，大型单仓库场景下的评论加载与历史回溯更加顺畅。</p></div></li>
+        <li class="reveal"><span class="yr">2026.06</span><div><h3>制品晋级与回滚一体化</h3><p>制品库与流水线联动，支持按环境定义晋级规则与一键回滚，发布记录与代码提交、评审单据在时间线上对齐。</p></div></li>
+        <li class="reveal"><span class="yr">2026.02</span><div><h3>国产化环境适配增强</h3><p>在主流国产操作系统与芯片架构上完成兼容性验证，离线安装包支持断网环境导入，部署流程由配置清单驱动。</p></div></li>
+        <li class="reveal"><span class="yr">2025.09</span><div><h3>研发度量看板发布</h3><p>新增评审协作、交付节奏、质量门禁三类指标视图，指标口径可自定义，支持定时导出周报与月报。</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Voices</span>
+        <h2>来自研发一线使用者的实话</h2>
+        <p>以下为团队在迁移上线后的真实反馈整理，涉及协作效率、迁移体验与运维成本三个方面，供正在评估开源开发平台的团队参考。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="review reveal">
+          <blockquote>“迁移工具把四百多个仓库连同合并请求记录一起带了过来，切换没有停下来等我们写脚本，这一步省了大量人力。”</blockquote>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=70" alt="基础研发平台负责人陈昱的肖像" loading="lazy" width="160" height="160">
+            <div><strong>陈昱</strong><span>基础研发平台负责人</span></div>
+          </div>
+        </article>
+        <article class="review reveal">
+          <blockquote>“流水线缓存复用效果比预期好，前端工程的构建时间从十几分钟降到四分钟上下，提交的反馈节奏明显变快了。”</blockquote>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=70" alt="前端工程组李蔓的肖像" loading="lazy" width="160" height="160">
+            <div><strong>李蔓</strong><span>前端工程组</span></div>
+          </div>
+        </article>
+        <article class="review reveal">
+          <blockquote>“审计导出确实省事，年度内外部检查需要的操作留痕一次生成，不用再从三个系统里拼数据了。”</blockquote>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=70" alt="信息安全合规主管周启明的肖像" loading="lazy" width="160" height="160">
+            <div><strong>周启明</strong><span>信息安全合规主管</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Compare</span>
+        <h2>版本能力对比与选型建议</h2>
+        <p>社区版适合起步阶段与小团队试用，商业版增加企业级治理与技术支持能力。两者核心的代码托管与评审功能保持一致，可按需升级而不必重新迁移数据。</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <caption>澜鲸开源开发系统 社区版 / 商业版 能力对照（2026 年 12 月）</caption>
+          <thead>
+            <tr><th scope="col">能力项</th><th scope="col">社区版</th><th scope="col">商业版</th><th scope="col">说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>代码托管与分支保护</td><td class="yes">支持</td><td class="yes">支持</td><td>含仓库镜像与大文件扩展</td></tr>
+            <tr><td>合并请求评审与门禁</td><td class="yes">支持</td><td class="yes">支持</td><td>商业版支持自定义门禁插件</td></tr>
+            <tr><td>CI/CD 流水线</td><td class="yes">支持</td><td class="yes">支持</td><td>执行节点数量随版本提升</td></tr>
+            <tr><td>制品与依赖治理</td><td class="no">基础</td><td class="yes">完整</td><td>商业版含晋级审批与回滚</td></tr>
+            <tr><td>密钥扫描与成分分析</td><td class="no">集成外部工具</td><td class="yes">内置</td><td>内置策略可按组织配置</td></tr>
+            <tr><td>审计日志导出</td><td class="no">不支持</td><td class="yes">支持</td><td>可对接外部日志平台</td></tr>
+            <tr><td>单点登录与组织同步</td><td class="no">基础账号</td><td class="yes">支持</td><td>兼容主流身份协议</td></tr>
+            <tr><td>技术支持响应</td><td class="no">社区论坛</td><td class="yes">7×24 工单</td><td>商业版含升级保障</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于开源开发系统的常见问题</h2>
+        <p>选型过程中被问得最多的问题集中在这里，涉及部署方式、迁移成本与团队协作习惯的调整。</p>
+      </div>
+      <div class="faq">
+        <details open class="reveal">
+          <summary>开源开发系统和自建代码托管工具相比有什么差异？</summary>
+          <p>自建工具通常只解决“代码放哪里”的问题，评审、流水线、制品与审计需要团队自行拼接。开源开发系统把这些环节放进同一套身份与权限模型，评审记录可以关联到构建结果与发布单据，排查问题时不必在多个系统之间来回跳转，管理成本也随之下降。</p>
+        </details>
+        <details class="reveal">
+          <summary>私有化部署是否需要额外购买组件？</summary>
+          <p>社区版与商业版都支持私有化部署。基础组件包括代码托管、评审、仓库镜像、密钥管理与审计日志；流水线执行节点可按团队规模横向扩容，扩容方式既支持自建节点，也支持接入已有计算资源，不强制绑定额外的商业组件。</p>
+        </details>
+        <details class="reveal">
+          <summary>如何从现有平台迁移历史仓库与工单？</summary>
+          <p>迁移工具支持按仓库批量导入代码、分支、标签、合并请求与工单记录，迁移完成后生成校验报告，对比提交数量、分支结构与附件引用。建议先选取两到三个代表性仓库做灰度迁移，验证构建与评审流程后再全量切换。</p>
+        </details>
+        <details class="reveal">
+          <summary>评审流程会不会让团队觉得负担变重？</summary>
+          <p>平台提供评审人自动推荐与门禁分级策略：低风险改动走轻量评审，核心模块强制多人评审。团队可以按历史数据调整门禁强度，既防止随意合并，也避免为每行代码都走长流程，习惯过渡期通常在两到四周内完成。</p>
+        </details>
+        <details class="reveal">
+          <summary>开源开发系统对研发效率的度量口径是否透明？</summary>
+          <p>度量看板每一项指标都标注计算规则与数据来源，例如评审时长从提交合并请求开始计算到首次批准，跳过机器人提交与草稿状态。指标口径可在组织内自定义并保留版本记录，避免不同季度使用不同算法造成结论失真。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2>把开源开发系统试起来，比看文档更直接</h2>
+          <p>留下联系方式，我们会在一个工作日内发送私有化部署说明、试用镜像与迁移检查清单。也可以直接申请一次线上演示，由技术顾问按团队实际仓库规模给出部署建议。</p>
+        </div>
+        <form class="cta-form" id="contactForm" novalidate>
+          <label class="skip" for="contactEmail">工作邮箱</label>
+          <input id="contactEmail" type="email" placeholder="请输入工作邮箱，例如 name@company.com" required>
+          <label class="skip" for="contactTeam">团队规模</label>
+          <input id="contactTeam" type="text" placeholder="团队规模，例如 50 人研发团队">
+          <button class="btn btn-primary" type="submit">提交预约</button>
+          <p class="form-hint" id="formHint" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>开源开发系统 · 澜鲸</h3>
+        <p>一体化开源开发平台，为企业研发团队提供代码托管、评审、流水线与安全治理能力，支持云端与私有化部署，持续开源共建。</p>
+      </div>
+      <div>
+        <h3>平台能力</h3>
+        <ul>
+          <li><a href="#capability">企业级代码托管</a></li>
+          <li><a href="#capability">合并请求评审</a></li>
+          <li><a href="#capability">CI/CD 流水线</a></li>
+          <li><a href="#capability">安全与合规审计</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>资源与帮助</h3>
+        <ul>
+          <li><a href="#scenarios">场景方案</a></li>
+          <li><a href="#roadmap">演进路线</a></li>
+          <li><a href="#compare">版本对比</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li>邮箱：hello@lanjing-open.dev</li>
+          <li>电话：400-820-9600</li>
+          <li>工作时间：周一至周五 9:00-18:00</li>
+          <li><a href="#contact">预约技术顾问</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2018-2026 澜鲸开源开发系统 · 保留所有权利</span>
+      <div class="footer-tools">
+        <button type="button" id="copyLinkBtn">复制本页链接</button>
+        <button type="button" id="favBtn" aria-pressed="false">收藏本页</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-show'); }, 2200);
+  }
+
+  /* ---------- 能力筛选 + 搜索 ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chipRow .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#capGrid .card'));
+  var capEmpty = document.getElementById('capEmpty');
+  var resultNote = document.getElementById('resultNote');
+  var capSearch = document.getElementById('capSearch');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = (capSearch.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOK = (activeCat === 'all') || (card.dataset.cat === activeCat);
+      var text = (card.textContent || '').toLowerCase();
+      var kwOK = kw === '' || text.indexOf(kw) > -1;
+      var vis = catOK && kwOK;
+      card.style.display = vis ? '' : 'none';
+      if(vis) shown++;
+    });
+    capEmpty.classList.toggle('is-show', shown === 0);
+    resultNote.textContent = kw === ''
+      ? '当前展示 ' + shown + ' 项核心能力。'
+      : '关键词“' + capSearch.value.trim() + '”匹配到 ' + shown + ' 项核心能力。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  capSearch.addEventListener('input', applyFilter);
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('.num');
+      var liked = btn.classList.toggle('is-liked');
+      var base = parseInt(btn.dataset.like, 10) || 0;
+      num.textContent = liked ? base + 1 : base;
+      btn.firstElementChild.textContent = liked ? '♥' : '♡';
+      if(liked) showToast('已标记为有用，感谢反馈');
+    });
+  });
+
+  /* ---------- 场景标签筛选（点击卡片标题区域按标签高亮） ---------- */
+  var scenarioCards = Array.prototype.slice.call(document.querySelectorAll('#scenarioGrid .solution'));
+  var scenarioBar = document.createElement('div');
+  scenarioBar.className = 'chip-row';
+  scenarioBar.setAttribute('role','group');
+  scenarioBar.setAttribute('aria-label','按主题筛选场景');
+  scenarioBar.style.marginBottom = '1rem';
+  var sDefs = [
+    {k:'all', t:'全部场景'},
+    {k:'code', t:'代码协作'},
+    {k:'flow', t:'自动化交付'},
+    {k:'sec', t:'安全治理'}
+  ];
+  sDefs.forEach(function(d){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (d.k === 'all' ? ' is-active' : '');
+    b.dataset.k = d.k;
+    b.textContent = d.t;
+    scenarioBar.appendChild(b);
+  });
+  var scenarioGrid = document.getElementById('scenarioGrid');
+  scenarioGrid.parentNode.insertBefore(scenarioBar, scenarioGrid);
+  scenarioBar.addEventListener('click', function(e){
+    var btn = e.target.closest('button.chip');
+    if(!btn) return;
+    Array.prototype.forEach.call(scenarioBar.children, function(c){ c.classList.remove('is-active'); });
+    btn.classList.add('is-active');
+    var key = btn.dataset.k;
+    scenarioCards.forEach(function(card){
+      var show = key === 'all' || card.dataset.tag === key;
+      card.style.display = show ? '' : 'none';
+    });
+  });
+
+  /* ---------- 联系表单 ---------- */
+  var form = document.getElementById('contactForm');
+  var formHint = document.getElementById('formHint');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('contactEmail').value.trim();
+    var team = document.getElementById('contactTeam').value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!ok){
+      formHint.textContent = '请填写有效的工作邮箱地址。';
+      formHint.style.color = '#ffd2b0';
+      return;
+    }
+    formHint.style.color = '#bfe5cf';
+    formHint.textContent = '提交成功，我们会在一个工作日内发送部署说明。' + (team ? '（已记录团队规模：' + team + '）' : '');
+    showToast('预约已提交，感谢关注开源开发系统');
+    form.reset();
+  });
+
+  /* ---------- 复制链接 / 收藏 ---------- */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.classList.toggle('is-fav');
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    favBtn.textContent = on ? '★ 已收藏' : '收藏本页';
+    showToast(on ? '已收藏本页' : '已取消收藏');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      var y = window.scrollY || window.pageYOffset;
+      toTop.classList.toggle('is-show', y > 480);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 滚动出现动效 ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    reveals.forEach(function(el){ io.observe(el); });
+  }else{
+    reveals.forEach(function(el){ el.classList.add('is-in'); });
+  }
+})();
+</script>
+</body>
+</html>
